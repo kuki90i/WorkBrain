@@ -1,0 +1,20 @@
+{
+  "name": "brain-training",
+  "version": "1.0.0",
+  "description": "Тренировка мозга — мобильное приложение (HTML/CSS/JavaScript + Capacitor), без бэкенда",
+  "scripts": {
+    "start": "npx serve . -l 3000",
+    "build:web": "node scripts/build-web.js",
+    "cap:sync": "npm run build:web && npx cap sync",
+    "cap:open:ios": "npx cap open ios",
+    "cap:open:android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/ios": "^6.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0"
+  }
+}

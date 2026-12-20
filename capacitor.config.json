@@ -1,0 +1,11 @@
+{
+  "appId": "com.braintraining.app",
+  "appName": "Тренировка мозга",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#08090b"
+  }
+}

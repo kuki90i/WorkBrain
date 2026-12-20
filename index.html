@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#08090b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <title>WorkBrain</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div
+        class="loading-screen"
+        id="loading-screen"
+        role="status"
+        aria-live="polite"
+      >
+        <div class="loading-content">
+          <img
+            class="loading-icon"
+            src="assets/icon.png"
+            alt=""
+            width="80"
+            height="80"
+          /><b>WorkBrain</b><span>Подготавливаем задания</span>
+          <div class="loading-track" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+      <main class="screens">
+        <section class="screen active" id="screen-home" aria-label="Главная">
+          <div class="scroll">
+            <header class="page-head home-head">
+              <div>
+                <p class="eyebrow">Домашняя страница</p>
+                <h1>WorkBrain</h1>
+              </div>
+              <div class="header-streak">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M13.4 2.8c.6 3.7-2.2 4.5-1.1 7.2.5 1.3 1.7 1.7 2.4.4 1-1.8.4-3.3.4-3.3 3.2 2.2 5.1 5.2 4.6 8.4a7.7 7.7 0 0 1-15.4-.6c0-3.2 2-5.8 5.8-8.2-.1 2.5.4 3.4 1.2 3.8.7-2.4 2.8-4.2 2.1-7.7Z"
+                  /></svg
+                ><span>0 дней</span>
+              </div>
+            </header>
+
+            <section class="card calendar-card">
+              <div class="section-top">
+                <div>
+                  <p class="eyebrow" data-cycle-caption>
+                    ЦИКЛ 1 · ДЕНЬ 1 ИЗ 75
+                  </p>
+                  <h2>Ритм занятий</h2>
+                </div>
+              </div>
+              <div
+                class="calendar-grid"
+                data-calendar
+                aria-label="Календарь активности в 75-дневном цикле"
+              ></div>
+              <div class="calendar-key">
+                <span><i class="key-dot legend-good"></i>Отлично</span
+                ><span><i class="key-dot legend-okay"></i>Неплохо</span
+                ><span><i class="key-dot today-key"></i>Сегодня</span>
+              </div>
+            </section>
+
+            <button class="card quick-card start-quiz" type="button">
+              <span class="quick-orb"
+                ><svg viewBox="0 0 24 24">
+                  <path d="m9 6 9 6-9 6V6Z" /></svg></span
+              ><span class="quick-copy"
+                ><small>Быстрые задания для включения мозга</small
+                ><b>Запустить задания</b
+                ><span>Случайный набор навыков</span></span
+              ><span class="arrow">↗</span>
+            </button>
+
+            <section class="milestone-card card">
+              <div class="section-top">
+                <div>
+                  <p class="eyebrow">ОБЩИЙ ПРОГРЕСС</p>
+                  <h2>Решённые задачи</h2>
+                </div>
+                <span class="big-stat">0</span>
+              </div>
+              <div
+                class="milestone-track"
+                aria-label="Цели: 16, 32, 64, 128 и 256 задач"
+              >
+                <span class="milestone-line"><i></i></span
+                ><i class="milestone">16</i><i class="milestone">32</i
+                ><i class="milestone">64</i><i class="milestone">128</i
+                ><i class="milestone">256</i>
+              </div>
+              <div class="progress-caption">0 задач за месяц</div>
+            </section>
+            <div class="home-stats">
+              <button class="card mini-stat" type="button" data-tab="stats">
+                <small>ТОЧНОСТЬ</small><b>0<span>%</span></b>
+              </button>
+              <button class="card mini-stat" type="button" data-tab="stats">
+                <small>РЕШЕНО ЗАДАЧ</small><b>0</b
+                ><span class="mini-foot">Всего решено</span>
+              </button>
+            </div>
+            <div class="bottom-space"></div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-tasks" aria-label="Задания">
+          <div class="scroll">
+            <header class="page-head compact-head">
+              <div>
+                <p class="eyebrow">ТРЕНИРУЙ РАЗНЫЕ НАВЫКИ</p>
+                <h1>Задания</h1>
+              </div>
+              <span class="header-count"
+                >14<br /><small>направлений</small></span
+              >
+            </header>
+            <button
+              class="card quick-card tasks-quick start-quiz"
+              type="button"
+            >
+              <span class="quick-orb"
+                ><svg viewBox="0 0 24 24">
+                  <path d="m9 6 9 6-9 6V6Z" /></svg></span
+              ><span class="quick-copy"
+                ><small>СМЕШАННЫЙ РЕЖИМ</small><b>Запустить задания</b
+                ><span>Задачи из разных направлений</span></span
+              ><span class="arrow">↗</span>
+            </button>
+            <div class="list-heading">
+              <div>
+                <p class="eyebrow">ВЫБЕРИ НАПРАВЛЕНИЕ</p>
+                <h2>Твои навыки</h2>
+              </div>
+              <span class="subtle">14 направлений</span>
+            </div>
+            <div class="task-grid" id="task-grid"></div>
+            <div class="bottom-space"></div>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-stats" aria-label="Статистика">
+          <div class="scroll">
+            <header class="page-head compact-head">
+              <div>
+                <p class="eyebrow">ТВОЙ ПРОГРЕСС В ЦИФРАХ</p>
+                <h1>Статистика</h1>
+              </div>
+            </header>
+            <section class="card calendar-card stats-calendar">
+              <div class="section-top">
+                <div>
+                  <p class="eyebrow" data-cycle-caption>
+                    ЦИКЛ 1 · ДЕНЬ 1 ИЗ 75
+                  </p>
+                  <h2>Ритм занятий</h2>
+                </div>
+              </div>
+              <div
+                class="calendar-grid"
+                data-calendar
+                aria-label="Календарь активности в 75-дневном цикле"
+              ></div>
+              <div class="calendar-key">
+                <span><i class="key-dot legend-good"></i>Отлично</span
+                ><span><i class="key-dot legend-okay"></i>Неплохо</span
+                ><span><i class="key-dot today-key"></i>Сегодня</span>
+              </div>
+            </section>
+            <div class="stats-overview">
+              <div class="card overview-card streak-overview">
+                <span class="flame-art"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M13.4 2.8c.6 3.7-2.2 4.5-1.1 7.2.5 1.3 1.7 1.7 2.4.4 1-1.8.4-3.3.4-3.3 3.2 2.2 5.1 5.2 4.6 8.4a7.7 7.7 0 0 1-15.4-.6c0-3.2 2-5.8 5.8-8.2-.1 2.5.4 3.4 1.2 3.8.7-2.4 2.8-4.2 2.1-7.7Z"
+                    /></svg></span
+                ><small>СЕРИЯ</small><b>0 <em>дней</em></b
+                ><span class="overview-note">подряд</span>
+              </div>
+              <div class="card overview-card">
+                <small>ТОЧНОСТЬ</small><b>0<em>%</em></b
+                ><span class="overview-note">верных ответов</span>
+              </div>
+              <div class="card overview-card wide-overview">
+                <small>РЕШЕНО ЗАДАЧ</small><b>0</b
+                ><span class="overview-note">0 / 16 · 0%</span>
+                <div class="progress-track"><i style="width: 0%"></i></div>
+              </div>
+            </div>
+            <section class="card category-stats">
+              <div class="section-top">
+                <div>
+                  <p class="eyebrow">ТОЧНОСТЬ ПО НАПРАВЛЕНИЯМ</p>
+                  <h2>Сильные стороны</h2>
+                </div>
+                <span class="subtle">0.1–1.0</span>
+              </div>
+              <div id="accuracy-list" class="accuracy-list"></div>
+              <p class="helper">
+                Шкала показывает точность ответов в каждом направлении.
+              </p>
+            </section>
+            <button
+              class="download-button"
+              type="button"
+              id="download-stats-png"
+              aria-label="Скачать полную статистику в PNG"
+            >
+              <span class="download-icon"
+                ><svg viewBox="0 0 24 24">
+                  <rect x="4" y="4" width="16" height="16" rx="3" />
+                  <circle cx="9" cy="9" r="1.5" />
+                  <path d="m5 17 5-5 3 3 2-2 4 4" /></svg></span
+              ><span
+                ><b>Скачать в PNG</b
+                ><small>Полная карточка статистики, PNG</small></span
+              ><span class="download-action" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 3v11m0 0 4-4m-4 4-4-4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"
+                  /></svg
+              ></span>
+            </button>
+            <div class="download-note" id="download-note" aria-live="polite">
+              Календарь, итоги, направления и история ошибок
+            </div>
+            <div class="bottom-space"></div>
+          </div>
+        </section>
+        <section class="screen" id="screen-mode" aria-label="Выбор сложности">
+          <div class="scroll mode-scroll">
+            <header class="page-head compact-head mode-header">
+              <button class="mode-back" type="button" aria-label="Назад">
+                ‹
+              </button>
+              <div>
+                <p class="eyebrow">НАСТРОЙ СЕССИЮ</p>
+                <h1>Сложность</h1>
+              </div>
+              <span class="mode-header-spacer"></span>
+            </header>
+            <section class="card mode-intro">
+              <p class="eyebrow" id="mode-kicker">НАПРАВЛЕНИЕ</p>
+              <h2 id="mode-title">Задание</h2>
+              <p id="mode-description">Короткое описание задания</p>
+              <p class="mode-skill" id="mode-skill"></p>
+            </section>
+            <div class="mode-options">
+              <button class="mode-option" type="button" data-mode="easy">
+                <span class="mode-number">01</span
+                ><span class="mode-copy"
+                  ><b>Лёгкий</b
+                  ><small
+                    >5 заданий · базовые шаги · небольшие числа</small
+                  ></span
+                ><span class="mode-arrow">›</span>
+              </button>
+              <button class="mode-option" type="button" data-mode="medium">
+                <span class="mode-number">02</span
+                ><span class="mode-copy"
+                  ><b>Средний</b
+                  ><small
+                    >10 заданий · несколько действий и больше чисел</small
+                  ></span
+                ><span class="mode-arrow">›</span>
+              </button>
+              <button class="mode-option" type="button" data-mode="hard">
+                <span class="mode-number">03</span
+                ><span class="mode-copy"
+                  ><b>Сложный</b
+                  ><small
+                    >15 заданий · смешанные форматы и сложные условия</small
+                  ></span
+                ><span class="mode-arrow">›</span>
+              </button>
+            </div>
+            <p class="mode-mix" id="mode-mix" hidden></p>
+            <p class="mode-footnote">
+              Без таймера: отдельные задачи рассчитаны максимум на 1–2 минуты.
+              Это тренировка конкретных навыков, не тест на IQ.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="screen quiz-screen"
+          id="screen-quiz"
+          aria-label="Задание"
+        >
+          <div class="quiz-view active" id="quiz-live">
+            <div class="quiz-header">
+              <button
+                class="quiz-close"
+                type="button"
+                aria-label="Закрыть задание"
+              >
+                ×
+              </button>
+              <div class="quiz-counter" id="quiz-counter">Задание 1 из 5</div>
+              <span class="quiz-spacer"></span>
+            </div>
+            <div class="quiz-progress">
+              <i id="quiz-progress-fill" style="width: 0%"></i>
+            </div>
+            <div class="quiz-streak" id="quiz-streak">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M13.4 2.8c.6 3.7-2.2 4.5-1.1 7.2.5 1.3 1.7 1.7 2.4.4 1-1.8.4-3.3.4-3.3 3.2 2.2 5.1 5.2 4.6 8.4a7.7 7.7 0 0 1-15.4-.6c0-3.2 2-5.8 5.8-8.2-.1 2.5.4 3.4 1.2 3.8.7-2.4 2.8-4.2 2.1-7.7Z"
+                /></svg
+              ><span id="quiz-streak-value">0 подряд</span>
+            </div>
+            <div class="quiz-question-area">
+              <p class="quiz-category" id="quiz-category">СЧЁТ В УМЕ</p>
+              <h2 id="quiz-question">Вопрос</h2>
+              <div class="quiz-sequence" id="quiz-detail" hidden></div>
+              <div class="quiz-visual" id="quiz-visual" hidden></div>
+              <div class="quiz-stimulus" id="quiz-stimulus" hidden></div>
+              <label class="numeric-answer-wrap" id="numeric-answer-wrap" hidden
+                ><span>Введи ответ</span
+                ><input
+                  id="numeric-answer"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="Например, 11/8"
+              /></label>
+            </div>
+            <div
+              class="quiz-feedback"
+              id="quiz-feedback"
+              aria-live="polite"
+            ></div>
+            <div class="quiz-answers" id="answers-grid"></div>
+            <button type="button" class="quiz-submit" id="quiz-submit">
+              Ответить
+            </button>
+          </div>
+        </section>
+
+        <section
+          class="screen"
+          id="screen-result"
+          aria-label="Результат тренировки"
+        >
+          <div class="result-wrap">
+            <p class="eyebrow">СЕССИЯ ЗАВЕРШЕНА</p>
+            <h1 class="result-title" id="result-title">Хорошая работа</h1>
+            <p class="result-sub" id="result-sub">Итог тренировки</p>
+            <section class="card result-summary">
+              <div>
+                <span>Правильных ответов</span><b id="result-correct">0 из 5</b>
+              </div>
+              <div>
+                <span>Точность сессии</span><b id="result-accuracy">0%</b>
+              </div>
+              <div><span>Всего решено</span><b id="result-total">0</b></div>
+            </section>
+            <div class="result-actions">
+              <button type="button" class="quiz-submit" id="result-again">
+                Ещё сессию</button
+              ><button
+                type="button"
+                class="result-secondary"
+                data-result-tab="tasks"
+              >
+                К заданиям</button
+              ><button
+                type="button"
+                class="result-secondary"
+                data-result-tab="home"
+              >
+                На главную
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tabbar" aria-label="Основная навигация">
+        <button class="tab active" data-tab="home" aria-current="page">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10Z"
+            /></svg
+          ><span>Главная</span>
+        </button>
+        <button class="tab" data-tab="tasks">
+          <svg viewBox="0 0 24 24">
+            <rect x="4" y="3" width="16" height="18" rx="3" />
+            <path d="M8 8h8M8 12h8M8 16h5" /></svg
+          ><span>Задания</span>
+        </button>
+        <button class="tab" data-tab="stats">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 19V12h4v7H4Zm6 0V6h4v13h-4Zm6 0V3h4v16h-4Z" /></svg
+          ><span>Статистика</span>
+        </button>
+      </nav>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
